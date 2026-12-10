@@ -1,0 +1,56 @@
+# PROGRAM MENGHITUNG LUAS KERUCUT
+
+## 1. Deskripsi Program
+Program ini merupakan aplikasi sederhana berbasis Java yang digunakan untuk menghitung luas permukaan kerucut. Pengguna diminta untuk memasukkan nilai jari-jari dan panjang sisi kerucut. Setelah kedua nilai dimasukkan, program akan melakukan perhitungan menggunakan rumus luas permukaan kerucut dan menampilkan hasilnya dalam bentuk bilangan bulat.
+
+## 2. Fitur Program
+Program ini memiliki beberapa fitur utama, yaitu:
+- Menghitung luas permukaan kerucut.
+- Menerima input jari-jari dari pengguna.
+- Menerima input panjang sisi kerucut.
+- Menggunakan nilai konstanta PI dari Math.PI.
+- Membulatkan hasil perhitungan menggunakan Math.round().
+- Menampilkan hasil perhitungan ke layar.
+
+## 3. Rumus yang Digunakan
+
+**Luas Permukaan Kerucut**
+
+```java
+Luas = π * r * (r + s)
+```
+
+Keterangan:
+- π = Nilai konstanta pi (Math.PI).
+- r = Jari-jari kerucut.
+- s = Panjang sisi miring kerucut.
+
+## 4. Teknologi yang Digunakan
+- Bahasa Pemrograman: Java
+- Library: java.util.Scanner
+- Tipe Data: double
+- Input: Scanner
+- Konstanta Matematika: Math.PI
+- Pembulatan Angka: Math.round()
+- Output: System.out.println() dan System.out.print()
+
+## 5. Cara Menjalankan Program
+1. Pastikan Java Development Kit (JDK) sudah terinstal di komputer.
+2. Buka file `pertemuan2pbo.java` menggunakan Visual Studio Code atau IDE Java lainnya.
+3. Jalankan program melalui terminal atau fitur Run pada IDE.
+4. Masukkan nilai jari-jari kerucut sesuai permintaan program.
+5. Masukkan nilai panjang sisi kerucut.
+6. Program akan menghitung luas permukaan kerucut secara otomatis.
+7. Hasil perhitungan akan ditampilkan dalam bentuk bilangan bulat.
+
+## 6. Contoh Output Program
+
+```text
+==Menghitung Luas Kerucut==
+Masukkan Jari-jari: 7
+Masukkan sisi: 10
+Luas Kerucut: 374
+```
+
+## 7. Tujuan Program
+Program ini dibuat untuk menerapkan dasar-dasar pemrograman Java, khususnya penggunaan variabel, tipe data double, input menggunakan Scanner, operasi aritmatika, penggunaan konstanta matematika Math.PI, serta pembulatan hasil menggunakan Math.round(). Melalui program ini, pengguna dapat memahami bagaimana rumus matematika diterapkan ke dalam kode program untuk menghasilkan perhitungan secara otomatis.
