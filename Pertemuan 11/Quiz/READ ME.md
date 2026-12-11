@@ -224,8 +224,6 @@ Blok `catch (Exception e)` digunakan untuk menangkap exception yang dilemparkan 
 
 Pada bagian terakhir terdapat blok `finally` yang berisi pesan `"--- Proses penarikan selesai ---"`. Blok ini akan tetap dijalankan setelah proses `try-catch` selesai, baik ketika penarikan berhasil maupun ketika terjadi kesalahan. Perintah `sc.close()` juga digunakan untuk menutup Scanner setelah proses input selesai dilakukan.
 
-### 4. Kesimpulan
-
 Program ini menerapkan konsep exception handling untuk memeriksa dan menangani kesalahan dalam proses penarikan saldo. Method `tarikSaldo()` digunakan untuk memeriksa apakah jumlah penarikan lebih dari nol dan tidak melebihi saldo yang tersedia. Jika terdapat kondisi yang tidak sesuai, program akan melemparkan exception menggunakan `throw` dengan bantuan `throws Exception` pada deklarasi method.
 
 Selanjutnya, blok `try-catch` digunakan untuk menjalankan method dan menangani kesalahan yang mungkin terjadi. Perintah `e.getMessage()` membantu menampilkan pesan kesalahan sesuai dengan kondisi yang ditemukan. Dengan penerapan tersebut, program dapat membedakan penarikan yang berhasil dan gagal serta memberikan informasi yang jelas kepada pengguna.
