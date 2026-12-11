@@ -224,7 +224,7 @@ Pembagian tidak dapat dilakukan dengan nol!
 --- Proses pengecekan selesai ---
 ```
 
-**3. Kalau pembagiannya berhasil)**
+**3. Kalau pembagiannya berhasil**
 
 ```text
 Masukkan bilangan a: 20
