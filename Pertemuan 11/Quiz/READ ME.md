@@ -14,30 +14,77 @@ Output pertama yang muncul ialah A karna perintah `System.out.println("A")` dija
 Karena terjadi kesalahan, program langsung berpindah ke blok `catch` dan mencetak C. Oleh karena itu, baris B tidak ikut tercetak karena perintah tersebut berada setelah baris yang menyebabkan error di dalam blok `try`. Setelah blok `catch` selesai, program tetap menjalankan blok `finally` dan mencetak D. Terakhir, program melanjutkan perintah setelah blok `try-catch-finally` dan mencetak E.
 
 # Soal 2 
-
-### 1. `int hasil = 15 / 0;`
+### 1. 
+```java
+int hasil = 15 / 0;
+```
 
 **Nama Class Exception:**
+
 `ArithmeticException`
-Exception ini terjadi karena program melakukan operasi pembagian dengan angka nol. Dalam Java, pembagian bilangan bulat dengan nol tidak diperbolehkan sehingga program menghasilkan `ArithmeticException`.
 
-### 2. `String nama = null; System.out.println(nama.length());`
+Exception yang muncul pada kode tersebut adalah `ArithmeticException`. Kesalahan ini terjadi karena program melakukan operasi matematika berupa pembagian dengan angka nol. Dalam Java, pembagian bilangan bulat dengan nol tidak diperbolehkan karena operasi tersebut tidak menghasilkan nilai yang valid.
+
+Pada kode tersebut, angka 15 digunakan sebagai bilangan yang dibagi, sedangkan angka 0 digunakan sebagai pembagi. Ketika program menjalankan operasi `15 / 0`, Java akan mendeteksi adanya kesalahan dalam perhitungan dan menghasilkan `ArithmeticException`.
+
+Akibatnya, variabel `hasil` tidak mendapatkan nilai dari operasi tersebut dan program akan mengalami kesalahan saat dijalankan. Untuk menangani kondisi seperti ini, program dapat menggunakan blok `try-catch` dengan jenis exception `ArithmeticException` agar kesalahan pembagian dengan nol dapat ditangani dengan baik.
+
+### 2. 
+```java
+String nama = null;
+System.out.println(nama.length());
+```
 
 **Nama Class Exception:**
+
 `NullPointerException`
-Exception ini terjadi karena program mencoba memanggil method `length()` pada variabel `nama` yang memiliki nilai `null`. Karena variabel tersebut tidak menunjuk pada objek String, program tidak dapat menjalankan method tersebut dan menghasilkan `NullPointerException`.
 
-### 3. `int nilai = Integer.parseInt("sepuluh");`
+Exception yang muncul pada kode tersebut adalah `NullPointerException`. Kesalahan ini terjadi ketika program mencoba menggunakan atau memanggil method dari sebuah variabel yang memiliki nilai `null`.
+
+Pada kode tersebut, variabel `nama` dideklarasikan menggunakan tipe data `String`, tetapi tidak diberikan nilai berupa teks. Sebaliknya, variabel tersebut diberikan nilai `null`, yang berarti belum menunjuk pada objek String apa pun.
+
+Selanjutnya, program mencoba menjalankan method `length()` untuk mengetahui jumlah karakter yang terdapat di dalam variabel `nama`. Namun, karena variabel tersebut bernilai `null`, Java tidak dapat menjalankan method tersebut.
+
+Ketika program mencoba mengakses `nama.length()`, Java akan menghasilkan `NullPointerException`. Kesalahan ini dapat dihindari dengan memastikan variabel memiliki objek String sebelum method dipanggil atau melakukan pemeriksaan menggunakan kondisi `if` untuk memastikan nilainya tidak `null`.
+
+### 3. 
+```java
+int nilai = Integer.parseInt("sepuluh");
+```
 
 **Nama Class Exception:**
+
 `NumberFormatException`
-Exception ini terjadi karena program mencoba mengubah teks `"sepuluh"` menjadi tipe data integer. Namun, teks tersebut bukan angka yang dapat dikonversi menjadi bilangan bulat sehingga program menghasilkan `NumberFormatException`.
 
-### 4. `int[] data = {1, 2}; System.out.println(data[5]);`
+Exception yang muncul pada kode tersebut adalah `NumberFormatException`. Kesalahan ini terjadi ketika program mencoba mengubah sebuah teks menjadi tipe data angka, tetapi isi teks tersebut tidak memiliki format angka yang sesuai.
+
+Pada kode tersebut, method `Integer.parseInt()` digunakan untuk mengubah data bertipe String menjadi bilangan bulat atau integer. Method ini biasanya digunakan ketika program menerima angka dalam bentuk teks dan ingin menggunakannya untuk melakukan perhitungan matematika.
+
+Namun, teks `"sepuluh"` tidak dapat dikonversi menjadi integer karena berisi huruf, bukan angka yang dapat dikenali oleh Java sebagai bilangan bulat. Meskipun kata tersebut memiliki arti sebagai angka, Java tidak secara otomatis menerjemahkan tulisan tersebut menjadi nilai numerik.
+
+Akibatnya, ketika program menjalankan `Integer.parseInt("sepuluh")`, Java akan menghasilkan `NumberFormatException`. Untuk menghindari kesalahan ini, teks yang akan dikonversi harus memiliki format angka yang benar, seperti `"10"`, `"25"`, atau `"100"`.
+
+### 4. 
+```java
+int[] data = {1, 2};
+System.out.println(data[5]);
+```
 
 **Nama Class Exception:**
+
 `ArrayIndexOutOfBoundsException`
-Exception ini terjadi karena program mencoba mengakses indeks array nomor 5, sedangkan array hanya memiliki dua elemen dengan indeks 0 dan 1. Karena indeks yang diminta berada di luar batas array, program menghasilkan `ArrayIndexOutOfBoundsException`.
+
+Exception yang muncul pada kode tersebut adalah `ArrayIndexOutOfBoundsException`. Kesalahan ini terjadi ketika program mencoba mengakses elemen array menggunakan nomor indeks yang berada di luar batas jumlah elemen yang tersedia.
+
+Pada kode tersebut, dibuat sebuah array bernama `data` yang memiliki tipe data integer dan berisi dua elemen, yaitu angka 1 dan 2. Dalam Java, indeks array selalu dimulai dari angka 0, sehingga elemen pertama memiliki indeks 0 dan elemen kedua memiliki indeks 1.
+
+Dengan demikian, array `data` hanya memiliki indeks yang dapat diakses dari 0 sampai 1. Namun, pada perintah `System.out.println(data[5])`, program mencoba mengambil data pada indeks ke-5. Indeks tersebut tidak tersedia di dalam array karena jumlah elemennya hanya dua.
+
+Ketika program mencoba mengakses indeks yang tidak tersedia, Java akan menghasilkan `ArrayIndexOutOfBoundsException`. Akibatnya, program tidak dapat menampilkan nilai dari indeks tersebut dan mengalami kesalahan saat dijalankan.
+
+Untuk menghindari kesalahan ini, program harus memastikan bahwa indeks yang digunakan tidak kurang dari 0 dan tidak lebih besar atau sama dengan jumlah elemen array. Pemeriksaan dapat dilakukan menggunakan atribut `data.length` untuk mengetahui jumlah elemen yang tersedia di dalam array.
+
+Berdasarkan keempat potongan kode tersebut, setiap kesalahan menghasilkan jenis Exception yang berbeda sesuai dengan penyebabnya. `ArithmeticException` terjadi ketika program melakukan pembagian bilangan bulat dengan nol. `NullPointerException` muncul ketika program mencoba mengakses method dari variabel yang bernilai null. `NumberFormatException` terjadi ketika teks yang dimasukkan tidak dapat dikonversi menjadi tipe data integer. Sementara itu, `ArrayIndexOutOfBoundsException` muncul ketika program mencoba mengakses indeks array yang berada di luar batas elemen yang tersedia.
 
 # Soal 3
 
