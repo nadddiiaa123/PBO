@@ -94,7 +94,6 @@ Didalam kode terdapat dua kesalahan pada kode tersebut yaitu:
 
 **Tidak Membersihkan Input yang Salah** ketika pengguna memasukkan teks atau karakter yang bukan angka, `nextInt()` akan menghasilkan `InputMismatchException`. Namun, kode tersebut tidak membersihkan input yang salah dari Scanner. Akibatnya, input yang sama akan terus dibaca kembali sehingga program mengalami perulangan tanpa akhir dan pengguna tidak dapat memasukkan nilai baru.
 
-### 2. Kode yang Sudah Diperbaiki
 
 ```java
 import java.util.Scanner;
