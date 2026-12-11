@@ -132,9 +132,12 @@ Jadi pada intinya kesalahan utama pada kode awal terletak pada urutan penulisan 
 # Soal 4
 
 ```java
+import java.util.Scanner;
+
 public class Soal4 {
 
     public static void tarikSaldo(int saldo, int jumlah) throws Exception {
+
         if (jumlah <= 0) {
             throw new Exception("Jumlah penarikan harus lebih dari 0");
         }
@@ -147,26 +150,85 @@ public class Soal4 {
     }
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
         try {
-            tarikSaldo(50000, 100000);
+            System.out.print("Masukkan saldo: ");
+            int saldo = sc.nextInt();
+
+            System.out.print("Masukkan jumlah penarikan: ");
+            int jumlah = sc.nextInt();
+
+            tarikSaldo(saldo, jumlah);
+
         } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println("Penarikan gagal: " + e.getMessage());
+
+        } finally {
+            System.out.println("--- Proses penarikan selesai ---");
+            sc.close();
         }
     }
 }
 ```
 
-**Outputnya** 
+### Output
+
+**Percobaan 1: Saldo Tidak Mencukupi**
 
 ```text
-Error: Saldo tidak mencukupi
+Masukkan saldo: 50000
+Masukkan jumlah penarikan: 100000
+Penarikan gagal: Saldo tidak mencukupi
+--- Proses penarikan selesai ---
 ```
 
-Pada program ini terdapat method `tarikSaldo()` yang digunakan untuk memproses penarikan saldo berdasarkan jumlah uang yang dimasukkan. Method tersebut memiliki dua parameter, yaitu `saldo` sebagai jumlah uang yang tersedia dan `jumlah` sebagai nominal uang yang ingin ditarik. Kata kunci `throws Exception` digunakan untuk menyatakan bahwa method dapat menghasilkan exception yang harus ditangani oleh pemanggilnya. Sementara itu, perintah `throw new Exception()` digunakan untuk melemparkan exception ketika kondisi tertentu terpenuhi. Pemeriksaan pertama dilakukan untuk memastikan jumlah penarikan lebih dari 0. Jika jumlah penarikan kurang dari atau sama dengan 0, program akan menghasilkan pesan kesalahan. Selanjutnya, program memeriksa apakah jumlah penarikan melebihi saldo yang tersedia. Jika kondisi tersebut terjadi, program akan melempar exception dengan pesan saldo tidak mencukupi.
+**Percobaan 2: Jumlah Penarikan Tidak Valid**
 
-Di bagian `main()`, method `tarikSaldo(50000, 100000)` dipanggil di dalam blok `try`. Karena jumlah penarikan sebesar 100.000 lebih besar daripada saldo sebesar 50.000, program akan menjalankan blok `catch`. Trus perintah `e.getMessage()` digunakan untuk mengambil dan menampilkan pesan kesalahan yang sebelumnya dilemparkan oleh method `tarikSaldo()`.
+```text
+Masukkan saldo: 50000
+Masukkan jumlah penarikan: 0
+Penarikan gagal: Jumlah penarikan harus lebih dari 0
+--- Proses penarikan selesai ---
+```
 
-Kenapa program ini menggunakan konsep exception handling untuk menangani kesalahan saat melakukan penarikan saldo. Dengan menggunakan `throw`, `throws`, `try`, dan `catch`, program dapat mendeteksi kondisi penarikan yang tidak valid serta menampilkan pesan kesalahan tanpa menghentikan program secara langsung.
+**Percobaan 3: Penarikan Berhasil**
+
+```text
+Masukkan saldo: 100000
+Masukkan jumlah penarikan: 30000
+Penarikan berhasil. Sisa saldo: 70000
+--- Proses penarikan selesai ---
+```
+
+
+Program ini dibuat untuk melakukan proses penarikan saldo dengan menggunakan konsep exception handling pada Java. Pengguna diminta memasukkan jumlah saldo yang tersedia dan nominal uang yang ingin ditarik. Program kemudian memeriksa apakah jumlah penarikan memenuhi ketentuan atau justru menghasilkan kesalahan.
+
+Pada bagian awal terdapat `import java.util.Scanner` yang digunakan untuk memanggil class Scanner agar program dapat menerima input dari pengguna melalui keyboard. Selanjutnya, dibuat class `Soal4` sebagai tempat untuk menuliskan method dan menjalankan program.
+
+Di dalam class tersebut terdapat method `public static void tarikSaldo(int saldo, int jumlah) throws Exception`. Method ini memiliki dua parameter, yaitu `saldo` yang digunakan untuk menyimpan jumlah uang yang tersedia dan `jumlah` yang menunjukkan nominal uang yang ingin ditarik. Kata kunci `public` memungkinkan method dipanggil dari bagian lain, sedangkan `static` membuat method dapat digunakan tanpa harus membuat objek dari class tersebut. Sementara itu, `void` menunjukkan bahwa method tidak mengembalikan nilai.
+
+Pada bagian akhir deklarasi method terdapat `throws Exception`. Perintah ini digunakan untuk menyatakan bahwa method dapat menghasilkan exception apabila kondisi tertentu terpenuhi. Dengan adanya `throws`, kesalahan yang terjadi dapat diteruskan kepada bagian program yang memanggil method tersebut untuk ditangani.
+
+Pemeriksaan pertama menggunakan kondisi `if (jumlah <= 0)`. Bagian ini berfungsi untuk memastikan bahwa nominal penarikan harus lebih dari nol. Jika pengguna memasukkan angka nol atau angka negatif, program akan menjalankan `throw new Exception("Jumlah penarikan harus lebih dari 0")`. Perintah `throw` digunakan untuk melemparkan exception secara langsung dengan pesan kesalahan yang sudah ditentukan. Setelah exception dilemparkan, program tidak melanjutkan pemeriksaan berikutnya di dalam method tersebut.
+
+Selanjutnya, terdapat pemeriksaan kedua menggunakan `if (jumlah > saldo)`. Kondisi ini digunakan untuk memastikan bahwa jumlah uang yang ingin ditarik tidak melebihi saldo yang tersedia. Jika nominal penarikan lebih besar daripada saldo, program akan menjalankan `throw new Exception("Saldo tidak mencukupi")`. Dengan demikian, pengguna tidak dapat melakukan penarikan melebihi jumlah uang yang dimiliki.
+
+Apabila kedua kondisi tersebut tidak terpenuhi, berarti jumlah penarikan sudah sesuai dengan ketentuan. Program kemudian menjalankan perintah `System.out.println("Penarikan berhasil. Sisa saldo: " + (saldo - jumlah))` untuk menampilkan informasi bahwa penarikan berhasil. Sisa saldo diperoleh dengan mengurangi jumlah saldo awal dengan nominal uang yang ditarik.
+
+Selanjutnya, pada method `main()` dibuat objek Scanner menggunakan perintah `Scanner sc = new Scanner(System.in)`. Objek ini digunakan untuk membaca dua input dari pengguna. Pertama, pengguna diminta memasukkan saldo yang tersedia dan menyimpannya ke dalam variabel `saldo`. Setelah itu, pengguna diminta memasukkan jumlah uang yang ingin ditarik dan menyimpannya ke dalam variabel `jumlah`. Kedua input tersebut dibaca menggunakan method `sc.nextInt()` karena data yang digunakan bertipe integer.
+
+Setelah pengguna memasukkan kedua nilai tersebut, program memanggil method `tarikSaldo(saldo, jumlah)` di dalam blok `try`. Pemanggilan ini bertujuan untuk menjalankan proses pemeriksaan saldo dan jumlah penarikan. Jika terjadi kesalahan pada salah satu kondisi yang sudah ditentukan, exception akan diteruskan ke bagian `catch`.
+
+Blok `catch (Exception e)` digunakan untuk menangkap exception yang dilemparkan oleh method `tarikSaldo()`. Di dalamnya terdapat perintah `e.getMessage()` yang berfungsi mengambil pesan kesalahan dari exception yang terjadi. Pesan tersebut kemudian ditampilkan menggunakan `System.out.println("Penarikan gagal: " + e.getMessage())`. Dengan begitu, pengguna dapat mengetahui alasan mengapa proses penarikan tidak berhasil.
+
+Pada bagian terakhir terdapat blok `finally` yang berisi pesan `"--- Proses penarikan selesai ---"`. Blok ini akan tetap dijalankan setelah proses `try-catch` selesai, baik ketika penarikan berhasil maupun ketika terjadi kesalahan. Perintah `sc.close()` juga digunakan untuk menutup Scanner setelah proses input selesai dilakukan.
+
+### 4. Kesimpulan
+
+Program ini menerapkan konsep exception handling untuk memeriksa dan menangani kesalahan dalam proses penarikan saldo. Method `tarikSaldo()` digunakan untuk memeriksa apakah jumlah penarikan lebih dari nol dan tidak melebihi saldo yang tersedia. Jika terdapat kondisi yang tidak sesuai, program akan melemparkan exception menggunakan `throw` dengan bantuan `throws Exception` pada deklarasi method.
+
+Selanjutnya, blok `try-catch` digunakan untuk menjalankan method dan menangani kesalahan yang mungkin terjadi. Perintah `e.getMessage()` membantu menampilkan pesan kesalahan sesuai dengan kondisi yang ditemukan. Dengan penerapan tersebut, program dapat membedakan penarikan yang berhasil dan gagal serta memberikan informasi yang jelas kepada pengguna.
 
 # Soal 5 
 ```java
